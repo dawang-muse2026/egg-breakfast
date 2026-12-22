@@ -1,0 +1,36 @@
+"""One Egg, One Seriously Upgraded Breakfast.
+
+Writes a single plain-text egg breakfast idea to /output/entry.txt
+and prints it.
+"""
+
+import sys
+from pathlib import Path
+
+ENTRY = "Fry one egg in crumbled feta till the cheese crisps into golden lace, then slide it onto warm toast with hot honey."
+
+MAX_CHARS = 180  # brief: under 180 characters; gate allows 1-199
+
+
+def validate_entry(entry: str) -> None:
+    if not entry:
+        raise ValueError("entry is empty")
+    if entry != entry.strip():
+        raise ValueError("entry has leading or trailing whitespace")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line")
+    if not 1 <= len(entry) <= MAX_CHARS:
+        raise ValueError(f"entry must be 1-{MAX_CHARS} characters, got {len(entry)}")
+
+
+def main() -> int:
+    validate_entry(ENTRY)
+    out = Path("/output/entry.txt")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(ENTRY, encoding="utf-8")
+    print(ENTRY)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
