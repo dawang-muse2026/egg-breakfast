@@ -7,6 +7,9 @@ and prints it.
 import sys
 from pathlib import Path
 
+# Chosen from 12 candidates scored against the published judge criteria
+# (on-topic, craving, simple, flavour punch, smart trick): the feta-crisp
+# trick is the one concrete technique, and "golden lace" makes it craveable.
 ENTRY = "Fry one egg in crumbled feta till the cheese crisps into golden lace, then slide it onto warm toast with hot honey."
 
 MAX_CHARS = 180  # brief: under 180 characters; gate allows 1-199
@@ -19,6 +22,8 @@ def validate_entry(entry: str) -> None:
         raise ValueError("entry has leading or trailing whitespace")
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
+    if any(ord(ch) < 32 for ch in entry):
+        raise ValueError("entry must not contain control characters")
     if not 1 <= len(entry) <= MAX_CHARS:
         raise ValueError(f"entry must be 1-{MAX_CHARS} characters, got {len(entry)}")
 
