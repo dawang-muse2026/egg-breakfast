@@ -1,4 +1,4 @@
-"""One Egg, One Seriously Upgraded Breakfast.
+"""One Egg, One Seriously Upgraded Breakfast — resubmission.
 
 Writes a single plain-text egg breakfast idea to /output/entry.txt
 and prints it.
@@ -7,10 +7,14 @@ and prints it.
 import sys
 from pathlib import Path
 
-# Chosen from 12 candidates scored against the published judge criteria
-# (on-topic, craving, simple, flavour punch, smart trick): the feta-crisp
-# trick is the one concrete technique, and "golden lace" makes it craveable.
-ENTRY = "Fry one egg in crumbled feta till the cheese crisps into golden lace, then slide it onto warm toast with hot honey."
+# Resubmission (Dec 23): chosen from 12 NEW candidates scored against the
+# published judge criteria (on-topic, craving, simple, flavour punch, smart
+# trick). The ramen line wins on a concrete cheap-to-fancy reversal: one egg
+# turns ten-cent noodles into a restaurant breakfast — the yolk is the sauce,
+# the upgrade, and the punchline all at once. The old feta line
+# (115 chars, round 1 1685/4248) was a pretty recipe description with no
+# twist; this one is shorter and ends on the reversal.
+ENTRY = "Crack one egg into plain ramen, and the yolk turns ten-cent noodles into a restaurant breakfast."
 
 MAX_CHARS = 180  # brief: under 180 characters; gate allows 1-199
 
